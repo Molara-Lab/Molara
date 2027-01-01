@@ -519,7 +519,8 @@ class Renderer:
         light_direction = -self.camera.position - self.camera.up_vector * self.camera.distance_from_target * 0.5
         glUniform3fv(light_direction_loc, 1, light_direction)
         glUniform3fv(camera_loc, 1, self.camera.position)
-        glUniformMatrix4fv(proj_loc, 1, GL_FALSE, self.camera.projection_matrix)
+        assert self.camera.projection_matrix is not None
+        glUniformMatrix4fv(proj_loc, 1, GL_FALSE, np.asarray(self.camera.projection_matrix).tolist())
         glUniformMatrix4fv(view_loc, 1, GL_FALSE, self.camera.view_matrix)
 
     def draw_scene(

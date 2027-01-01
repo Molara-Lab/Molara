@@ -175,7 +175,7 @@ class Crystal(Structure):
             base_value += factor
         return base_value
 
-    def make_supercell_edge_atoms(self) -> tuple[list[int], list[list[float]]]:
+    def make_supercell_edge_atoms(self) -> tuple[list[int], list[NDArray]]:
         """Extra atoms are created at supercell edges (periodic boundaries).
 
         :param atomic_nums: atomic numbers of the atoms
@@ -193,12 +193,12 @@ class Crystal(Structure):
         atomic_nums = self.atomic_nums_supercell
 
         ids_edge_atoms, ids_edge_atom_coords = self.edge_atom_coords()
-        extra_atomic_nums = []  # atomic numbers of the newly created atoms
-        extra_fractional_coords = []  # fractional coordinates of the newly created atoms
+        extra_atomic_nums: list[int] = []  # atomic numbers of the newly created atoms
+        extra_fractional_coords: list[NDArray] = []  # fractional coordinates of the newly created atoms
 
         # iterate over the relevant atoms
         for _id_atom_unique in np.unique(ids_edge_atoms):
-            _atomic_num = atomic_nums[_id_atom_unique]
+            _atomic_num = int(atomic_nums[_id_atom_unique])
             # get the zero-valued coord ids of the respective atom
             _ids_atom_coords = ids_edge_atom_coords[ids_edge_atoms == _id_atom_unique]
             _fractional_coords_atom = _fractional_coords_np[_id_atom_unique]
