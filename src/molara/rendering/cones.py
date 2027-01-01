@@ -86,7 +86,7 @@ def generate_cone(
         # normalize all normals:
         normal1 = normal1_ / np.linalg.norm(normal1_)
         normal2 = normal2_ / np.linalg.norm(normal2_)
-        normal_top = np.array([0, 0, 0])
+        normal_top = np.array([0.0, 0.0, 0.0])
 
         vertices.append([x1, -height / 2, z1, normal1[0], normal1[1], normal1[2]])
         indices.append(len(vertices) - 1)

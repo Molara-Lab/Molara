@@ -138,7 +138,7 @@ class MolecularOrbitals:
                 # of the atomic orbital
                 for ao_val_index in range(max_index, len(y_vals)):
                     if y_vals[ao_val_index] < threshold:
-                        cut_off_distances.append(x_vals[ao_val_index])
+                        cut_off_distances.append(float(x_vals[ao_val_index]))
                         break
 
                 # If the threshold is never reached, the maximum distance (1.e300) is used

@@ -442,7 +442,7 @@ class CubeImporter(MoleculesImporter):
             vals = [float(x) for x in line_.split()]
             all_vals += vals
             line_index += 1
-        grid = np.array(all_vals).reshape(number_of_voxels)
+        grid = np.array(all_vals).reshape(tuple(int(size) for size in number_of_voxels))
 
         molecule = Molecule(np.array(atomic_numbers), np.array(coordinates))
         molecule.voxel_grid.set_grid(grid, origin, size_of_voxels)
